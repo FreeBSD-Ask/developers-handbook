@@ -1,4 +1,4 @@
-# CLAUDE.md
+# AGENTS.md
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
@@ -8,10 +8,9 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 源内容为 Markdown 文件，由 GitBook 平台自动构建和部署，无需本地构建步骤。
 
-
 ## 翻译版本
 
-流程：拉取 git 项目（注意，因为部分文件存在英文冒号，在 Windows 下无法拉取，需要下载 zip 压缩包）：https://github.com/freebsd/freebsd-doc
+流程：拉取 git 项目（注意，因为部分文件存在英文冒号，在 Windows 下无法拉取，需要下载 zip 压缩包）：<https://github.com/freebsd/freebsd-doc>
 
 当前翻译 git 版本：04d4762a1c2d023e41c42e4be0807c764d5cbee1
 
@@ -24,7 +23,6 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 需要进一步核查时，才参考 <https://docs.freebsd.org/en/books/handbook/book/>。
 
 不存在 en 文件夹时，以 FreeBSD 最新 RELEASE 版本为准，翻译源为 <https://docs.freebsd.org/en/books/developers-handbook/>。
-
 
 ## 内容架构
 
@@ -68,7 +66,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 - **命令行前缀：** `#` 表示 root 权限，`$` 表示普通用户。不要使用 `sudo`。
 - **提示块：** tip/important/note/warning/caution 使用 `>` 缩进引用，关键词 **加粗**。
-- **代码块：** 无法判断的，再使用 ` \`\``sh ` 兜底，禁止使用 text 作为代码块标记，不窜改既有的 ` ```ini ` 标记。
+- **代码块：** 无法判断的，再使用 ```` ```sh ```` 兜底，禁止使用 text 作为代码块标记，不窜改既有的 ```` ```ini ```` 标记。
 - **表格：** 一律居中。
 - **禁止 HTML：** 本项目不支持任何 HTML 语法。
 - **文件命名：** 使用拼音 slug，文件名中不得包含空格、中文字符或英文冒号 `:`，必须兼容 Windows 操作系统对文件名的要求。
