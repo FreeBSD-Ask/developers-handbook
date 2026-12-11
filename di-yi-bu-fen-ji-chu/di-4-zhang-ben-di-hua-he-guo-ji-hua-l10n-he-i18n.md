@@ -2,64 +2,62 @@
 
 ## 4.1. 编写符合 I18N 标准的程序
 
-为了让你的程序对其他语言用户更加实用，我们希望你能够按照 I18N 标准进行编程。GNU 的 gcc 编译器和像 QT、GTK 这样的图形界面库通过对字符串的特殊处理来支持 I18N。编写符合 I18N 的程序非常简单，这也使得贡献者可以迅速将你的程序移植到其他语言。请参考特定库的 I18N 文档以获取更多细节。
+为了让你的应用对其他语言的用户更有用，我们希望你能按照 I18N 标准来编程。GNU gcc 编译器以及 QT、GTK 这样的图形界面库都通过对字符串的特殊处理来支持 I18N。让程序符合 I18N 标准非常容易，它能让贡献者迅速把你的应用移植到其他语言。更多细节请参阅所用库专门的 I18N 文档。
 
-与普遍认知相反，编写符合 I18N 的代码其实很容易。通常这只是将你的字符串包装在特定库的函数中。此外，请确保支持宽字符或多字节字符。
+与普遍看法相反，符合 I18N 的代码其实很容易编写。它通常只涉及用库特定的函数把你的字符串包装起来。此外，请务必支持宽字符或多字节字符。
 
-### 4.1.1. 统一 I18N 努力的呼声
+### 4.1.1. 统一 I18N 工作的呼声
 
-我们注意到，各个国家的 I18N/L10N 工作经常在重复彼此的劳动。我们中很多人一次又一次地在低效地重复造轮子。我们希望 I18N 领域的主要群体能聚集起来，形成类似 Core Team 所负责的那种统一协作。
+我们注意到，各个国家各自的 I18N/L10N 工作一直在重复彼此的劳动。我们当中许多人在反复地、低效地重新发明轮子。我们希望 I18N 领域的各个主要团体能够汇聚起来，形成类似 Core Team 职责那样的集体协作。
 
-当前，我们希望你在编写或移植 I18N 程序时，能将其发送到每个国家相关的 FreeBSD 邮件列表中进行测试。未来，我们希望创建出无需任何 dirty hack 即可在所有语言中开箱即用的应用程序。
+目前，我们希望你在编写或移植 I18N 程序时，能把它发送到各国相关的 FreeBSD 邮件列表进行测试。将来，我们希望创造出无需任何肮脏技巧（dirty hack）就能开箱即用地以所有语言工作的应用。
 
-现已建立 [FreeBSD 国际化邮件列表](https://lists.freebsd.org/subscription/freebsd-i18n)。如果你是 I18N/L10N 的开发者，请将你的评论、想法、问题或你认为相关的一切内容发送到该邮件列表。
+[FreeBSD 国际化邮件列表](https://lists.freebsd.org/subscription/freebsd-i18n)已经建立。如果你是一名 I18N/L10N 开发者，请把你的评论、想法、问题以及任何你认为相关的内容发送过去。
 
 ### 4.1.2. Perl 与 Python
 
-Perl 和 Python 拥有 I18N 和宽字符处理库。请在进行 I18N 编程时使用它们。
+Perl 和 Python 都有 I18N 和宽字符处理库。请使用它们来满足 I18N 要求。
 
 ## 4.2. 使用 POSIX.1 本地语言支持（NLS）实现消息本地化
 
-在支持各种输入编码和国家惯例（如不同的小数分隔符）这些基础 I18N 功能之上，更高级的 I18N 还可以对程序输出的消息进行本地化。一种常见的做法是使用 POSIX.1 NLS 函数，这些函数作为 FreeBSD 基本系统的一部分提供。
+在诸如支持各种输入编码，或支持不同小数分隔符等国家惯例这类基础 I18N 功能之上，I18N 还有一个更高的层次：把各程序写往输出的消息也本地化。一种常见的做法是使用 POSIX.1 NLS 函数，它们是作为 FreeBSD 基本系统的一部分提供的。
 
 ### 4.2.1. 将本地化消息组织成目录文件
 
-POSIX.1 NLS 基于目录文件（catalog file），这些文件以所需编码格式存放本地化的消息。消息被组织成若干集合，每条消息在其所属集合中通过一个整数编号标识。目录文件的命名惯例是使用包含的语言环境名，加上 `.msg` 扩展名。例如，ISO8859-2 编码的匈牙利语消息应该存储在名为 **hu_HU.ISO8859-2** 的文件中。
+POSIX.1 NLS 基于目录文件（catalog file），其中以所需编码存放本地化的消息。消息被组织成若干集合，每条消息在所属集合中用一个整数编号来标识。目录文件按惯例以它所包含本地化消息的语言环境命名，后接 `.msg` 扩展名。例如，ISO8859-2 编码的匈牙利语消息应存放在名为 **hu_HU.ISO8859-2** 的文件中。
 
-这些目录文件是普通文本文件，包含带编号的消息。可以通过在行首添加 `$` 符号写注释。集合边界也通过特殊注释分隔，其中 `set` 关键字必须紧跟在 `$` 符号之后，然后是集合编号。例如：
+这些目录文件是普通文本文件，内含带编号的消息。以 `$` 符号开头的行可以写注释。集合的边界也用特殊注释分隔，此时关键字 `set` 必须紧跟 `$` 符号。`set` 关键字后面再跟上集合编号。例如：
 
 ```sh
 $set 1
 ```
 
-实际的消息条目以消息编号开头，后跟本地化的消息。支持 [printf(3)](https://man.freebsd.org/cgi/man.cgi?query=printf&sektion=3&format=html) 中常见的格式修饰符：
+真正的消息条目以消息编号开头，后面跟着本地化的消息。这里接受 [printf(3)](https://man.freebsd.org/cgi/man.cgi?query=printf&sektion=3&format=html) 中那些众所周知的修饰符：
 
 ```sh
 15 "File not found: %s\n"
 ```
 
-语言目录文件在程序使用之前必须编译成二进制格式。这个转换通过 [gencat(1)](https://man.freebsd.org/cgi/man.cgi?query=gencat&sektion=1&format=html) 工具完成。它的第一个参数是编译后的目录文件名，后续参数为输入的目录文件。也可以将本地化消息组织到多个目录文件中，然后通过 [gencat(1)](https://man.freebsd.org/cgi/man.cgi?query=gencat&sektion=1&format=html) 一起处理。
+语言目录文件必须先编译成二进制形式，之后才能由程序打开。这一转换用 [gencat(1)](https://man.freebsd.org/cgi/man.cgi?query=gencat&sektion=1&format=html) 工具完成。它的第一个参数是编译后的目录文件名，其余参数则是输入的目录文件。本地化消息也可以组织到更多目录文件中，然后用 [gencat(1)](https://man.freebsd.org/cgi/man.cgi?query=gencat&sektion=1&format=html) 把它们全部一起处理。
 
 ### 4.2.2. 在源代码中使用目录文件
 
-使用这些目录文件很简单。为了使用相关函数，必须包含头文件 **nl_types.h**。在使用目录前，需使用 [catopen(3)](https://man.freebsd.org/cgi/man.cgi?query=catopen&sektion=3&format=html) 打开目录文件。该函数接受两个参数，第一个是安装并编译后的目录文件名，通常使用程序名（如 `grep`），此名将用于查找编译目录文件。[catopen(3)](https://man.freebsd.org/cgi/man.cgi?query=catopen&sektion=3&format=html) 会在 **/usr/share/nls/locale/catname** 和 **/usr/local/share/nls/locale/catname** 中查找此文件，其中 `locale` 是设置的语言环境，`catname` 是目录名。
+使用目录文件很简单。为了使用相关函数，必须包含 **nl_types.h**。在使用某个目录之前，必须先用 [catopen(3)](https://man.freebsd.org/cgi/man.cgi?query=catopen&sektion=3&format=html) 打开它。该函数接受两个参数。第一个参数是已安装并编译好的目录名，通常使用程序名，例如 grep。这个名字会被用来查找编译后的目录文件。[catopen(3)](https://man.freebsd.org/cgi/man.cgi?query=catopen&sektion=3&format=html) 会在 **/usr/share/nls/locale/catname** 和 **/usr/local/share/nls/locale/catname** 中查找该文件，其中 `locale` 是所用的语言环境，`catname` 就是我们正在讨论的目录名。第二个参数是一个常量，可以取以下两个值：
 
-第二个参数是一个常量，有两个取值：
+* `NL_CAT_LOCALE`，表示所用的目录文件将基于 `LC_MESSAGES`。
+* `0`，表示必须使用 `LANG` 来打开相应的目录。
 
-* `NL_CAT_LOCALE`，表示目录文件基于 `LC_MESSAGES`。
-* `0`，表示使用 `LANG` 环境变量查找目录文件。
+[catopen(3)](https://man.freebsd.org/cgi/man.cgi?query=catopen&sektion=3&format=html) 调用返回一个类型为 `nl_catd` 的目录标识符。可能返回的错误代码列表请参阅其手册页。
 
-[catopen(3)](https://man.freebsd.org/cgi/man.cgi?query=catopen&sektion=3&format=html) 返回一个类型为 `nl_catd` 的目录标识符。可能的返回错误代码请参阅其手册页。
+打开目录之后，可以用 [catgets(3)](https://man.freebsd.org/cgi/man.cgi?query=catgets&sektion=3&format=html) 来取出消息。第一个参数是 [catopen(3)](https://man.freebsd.org/cgi/man.cgi?query=catopen&sektion=3&format=html) 返回的目录标识符，第二个是集合编号，第三个是消息编号，第四个是回退消息，当无法从目录文件中取出所请求的消息时就会返回它。
 
-打开目录文件后，可以使用 [catgets(3)](https://man.freebsd.org/cgi/man.cgi?query=catgets&sektion=3&format=html) 来检索消息。第一个参数是 `catopen()` 返回的目录标识符，第二个参数是集合编号，第三个是消息编号，第四个是备用消息，当无法从目录文件中取出所请求消息时将返回此备用消息。
-
-使用完目录文件后，必须调用 [catclose(3)](https://man.freebsd.org/cgi/man.cgi?query=catclose&sektion=3&format=html) 关闭该文件，此函数有一个参数，即目录标识符。
+使用完目录文件后，必须调用 [catclose(3)](https://man.freebsd.org/cgi/man.cgi?query=catclose&sektion=3&format=html) 把它关闭，该函数只有一个参数，即目录标识符。
 
 ### 4.2.3. 一个实际示例
 
-以下示例展示了如何灵活使用 NLS 目录。
+下面的示例将演示一种灵活使用 NLS 目录的简便方法。
 
-首先，将以下代码行放入程序的公共头文件中，并在所有需要本地化消息的源文件中包含该头文件：
+以下代码行需要放入程序的公共头文件，并在所有需要本地化消息的源文件中包含该头文件：
 
 ```c
 #ifdef WITHOUT_NLS
@@ -74,7 +72,7 @@ extern nl_catd		 catalog;
 extern char		*nlsstr[];
 ```
 
-接着，将以下代码放入主源文件的全局声明部分：
+接着，把下面这些内容放进主源文件的全局声明部分：
 
 ```c
 #ifndef WITHOUT_NLS
@@ -83,7 +81,7 @@ nl_catd	 catalog;
 #endif
 
 /*
- * 当禁用 NLS 或找不到目录文件时，使用的默认消息。
+ * 当禁用 NLS 或找不到目录文件时使用的默认消息。
  */
 char    *nlsstr[] = {
         "",
@@ -92,7 +90,7 @@ char    *nlsstr[] = {
 };
 ```
 
-接下来是打开、读取和关闭目录文件的实际代码片段：
+接下来是打开、读取和关闭目录的实际代码片段：
 
 ```c
 #ifndef WITHOUT_NLS
@@ -112,9 +110,9 @@ printf(getstr(1));
 
 #### 4.2.3.1. 减少需要本地化的字符串数量
 
-有一个很好的方法可以减少需要本地化的字符串数量，就是使用 libc 的错误信息。这也有助于避免重复，并为许多程序可能遇到的常见错误提供一致的错误信息。
+有一种很好的方法可以减少需要本地化的字符串，那就是使用 libc 的错误消息。这同样有助于避免重复，并为许多程序都可能遇到的常见错误提供一致的错误消息。
 
-首先，下面是一个没有使用 libc 错误信息的例子：
+首先，下面是一个没有使用 libc 错误消息的例子：
 
 ```c
 #include <err.h>
@@ -123,7 +121,7 @@ if (!S_ISDIR(st.st_mode))
 	errx(1, "argument is not a directory");
 ```
 
-这个例子可以改写为通过读取 `errno` 并据此打印错误信息来输出错误：
+这个例子可以改写为读取 `errno` 并据此打印错误消息的形式：
 
 ```c
 #include <err.h>
@@ -135,9 +133,9 @@ if (!S_ISDIR(st.st_mode)) {
 }
 ```
 
-在这个例子中，去除了自定义字符串，因此翻译人员在本地化程序时的工作量会更少，用户在遇到这个错误时将看到常见的 “Not a directory” 错误信息。这条信息对他们来说可能更为熟悉。请注意，为了直接访问 `errno`，必须包含 **errno.h**。
+在这个例子中，自定义字符串被去掉了，因此翻译人员在本地化该程序时工作量更少，而用户遇到这个错误时会看到常见的 “Not a directory” 错误消息。这条消息对他们来说或许更加熟悉。请注意，为了直接访问 `errno`，必须包含 **errno.h**。
 
-值得注意的是，有些情况下 `errno` 会由前面的调用自动设置，因此不需要显式设置：
+值得指出的是，在某些情况下 `errno` 会由先前的调用自动设置，因此不必显式设置它：
 
 ```c
 #include <err.h>
@@ -146,13 +144,13 @@ if ((p = malloc(size)) == NULL)
 	err(1, NULL);
 ```
 
-### 4.2.4. 使用 **bsd.nls.mk**
+### 4.2.4. 利用 **bsd.nls.mk**
 
-使用目录文件需要一些重复的步骤，例如编译目录文件并将其安装到正确的位置。为了进一步简化这一过程，**bsd.nls.mk** 引入了一些宏。无需显式包含 **bsd.nls.mk**，它会由常见的 Makefile（例如 **bsd.prog.mk** 或 **bsd.lib.mk**）自动包含进来。
+使用目录文件需要若干重复的步骤，例如编译目录文件并把它们安装到正确位置。为了进一步简化这一过程，**bsd.nls.mk** 引入了一些宏。你无需显式包含 **bsd.nls.mk**，它会由常见的 Makefile（如 **bsd.prog.mk** 或 **bsd.lib.mk**）自动引入。
 
-通常，只需定义 `NLSNAME`（应与 [catopen(3)](https://man.freebsd.org/cgi/man.cgi?query=catopen&sektion=3&format=html) 第一个参数中提到的目录名一致），并在 `NLS` 中列出目录文件名（不带 `.msg` 扩展名）即可。下面是一个示例，它使得可以在结合前面的代码示例时禁用 NLS。若要构建不支持 NLS 的程序，只需定义 `WITHOUT_NLS` [make(1)](https://man.freebsd.org/cgi/man.cgi?query=make&sektion=1&format=html) 变量即可。
+通常，只要定义 `NLSNAME`（它应包含 [catopen(3)](https://man.freebsd.org/cgi/man.cgi?query=catopen&sektion=3&format=html) 第一个参数中用到的目录名），并在 `NLS` 中列出各个目录文件（不带 `.msg` 扩展名）就够了。下面是一个示例，配合前面的代码示例可以把 NLS 关掉。必须定义 `WITHOUT_NLS` [make(1)](https://man.freebsd.org/cgi/man.cgi?query=make&sektion=1&format=html) 变量，才能构建不带 NLS 支持的程序。
 
-```c
+```sh
 .if !defined(WITHOUT_NLS)
 NLS=	es_ES.ISO8859-1
 NLS+=	hu_HU.ISO8859-2
@@ -162,4 +160,4 @@ CFLAGS+=	-DWITHOUT_NLS
 .endif
 ```
 
-通常，目录文件放在 **nls** 子目录下，这是 **bsd.nls.mk** 的默认行为。不过，也可以通过设置 `NLSSRCDIR` [make(1)](https://man.freebsd.org/cgi/man.cgi?query=make&sektion=1&format=html) 变量来覆盖目录文件的位置。预编译的目录文件的默认命名方式也遵循前面提到的命名规范，但也可以通过设置 `NLSNAME` 变量来覆盖。还有一些其他选项可以微调目录文件的处理过程，不过通常不需要，因此此处未作介绍。要了解 **bsd.nls.mk** 的更多信息，请直接查阅该文件，它很简短，也很容易理解。
+按惯例，目录文件放在 **nls** 子目录下，这也是 **bsd.nls.mk** 的默认行为。不过，可以通过 `NLSSRCDIR` [make(1)](https://man.freebsd.org/cgi/man.cgi?query=make&sektion=1&format=html) 变量来覆盖目录文件的位置。预编译目录文件的默认名称同样遵循前面提到的命名惯例，不过也可以通过设置 `NLSNAME` 变量来覆盖它。还有一些其他选项可以对目录文件的处理进行微调，但通常并不需要，因此这里不再介绍。关于 **bsd.nls.mk** 的更多信息，请直接参阅该文件本身，它篇幅简短、易于理解。
