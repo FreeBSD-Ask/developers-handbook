@@ -1,4 +1,4 @@
-# CLAUDE.md
+# AGENTS.md
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
@@ -8,12 +8,11 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 源内容为 Markdown 文件，由 GitBook 平台自动构建和部署，无需本地构建步骤。
 
-
 ## 翻译版本
 
-流程：拉取 git 项目（注意，因为部分文件存在英文冒号，在 Windows 下无法拉取，需要下载 zip 压缩包）：https://github.com/freebsd/freebsd-doc
+流程：拉取 git 项目（注意，因为部分文件存在英文冒号，在 Windows 下无法拉取，需要下载 zip 压缩包）：<https://github.com/freebsd/freebsd-doc>
 
-当前翻译 git 版本：93d98e91f6bfaacd7fae40dd398efe47d44f085b
+当前翻译 git 版本：04d4762a1c2d023e41c42e4be0807c764d5cbee1
 
 路径：**documentation/content/en/books/**
 
@@ -24,7 +23,6 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 需要进一步核查时，才参考 <https://docs.freebsd.org/en/books/handbook/book/>。
 
 不存在 en 文件夹时，以 FreeBSD 最新 RELEASE 版本为准，翻译源为 <https://docs.freebsd.org/en/books/developers-handbook/>。
-
 
 ## 内容架构
 
@@ -39,10 +37,9 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - 第一部分（基础，Ch1-Ch6）位于 `di-yi-bu-fen-ji-chu/`
 - 第二部分（进程间通信，Ch7-Ch8）位于 `di-er-bu-fen-jin-cheng-jian-tong-xin/`
 - 第三部分（内核，Ch9-Ch10）位于 `di-san-bu-fen-nei-he/`
-- 第四部分（架构，Ch11 x86 汇编语言程序设计，英文原版无此章节）位于 `di-si-bu-fen-jia-gou/`
-- 第五部分（附录，参考文献）位于 `di-wu-bu-fen-fu-lu/`
-- 全书共 11 章 + 参考文献，中文章号与英文原版 1:1 对应
-- `en/` — 英文 AsciiDoc 原版归档（11 个章节子目录 + 根目录，每个含 `_index.adoc`；另含 4 个 part adoc 和 `book.adoc`；含同名 `.po` 文件可忽略），用于翻译对照参考；不要修改或翻译其中的内容
+- 第四部分（附录，参考文献）位于 `di-si-bu-fen-fu-lu/`
+- 全书共 10 章 + 参考文献，中文章号与英文原版 1:1 对应
+- `en/` — 英文 AsciiDoc 原版归档（10 个章节子目录 + 根目录，每个含 `_index.adoc`；另含 4 个 part adoc 和 `book.adoc`；含同名 `.po` 文件可忽略），用于翻译对照参考；不要修改或翻译其中的内容
 
 ### 标题管理（关键约束）
 
@@ -69,7 +66,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 - **命令行前缀：** `#` 表示 root 权限，`$` 表示普通用户。不要使用 `sudo`。
 - **提示块：** tip/important/note/warning/caution 使用 `>` 缩进引用，关键词 **加粗**。
-- **代码块：** 无法判断的，再使用 ` \`\``sh ` 兜底，禁止使用 text 作为代码块标记，不窜改既有的 ` ```ini ` 标记。
+- **代码块：** 无法判断的，再使用 ```` ```sh ```` 兜底，禁止使用 text 作为代码块标记，不窜改既有的 ```` ```ini ```` 标记。
 - **表格：** 一律居中。
 - **禁止 HTML：** 本项目不支持任何 HTML 语法。
 - **文件命名：** 使用拼音 slug，文件名中不得包含空格、中文字符或英文冒号 `:`，必须兼容 Windows 操作系统对文件名的要求。
